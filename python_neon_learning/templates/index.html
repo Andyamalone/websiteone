@@ -1,0 +1,37 @@
+<!-- templates/index.html -->
+{% extends "base.html" %}
+{% block content %}
+<section class="hero card">
+  <h2>Glow your Python learning</h2>
+  <p>Enter what you’ve learned or want to practice. We’ll generate MCQs, fill‑in‑the‑blanks, mini projects, and history questions — all tailored to you.</p>
+</section>
+
+<section class="form-section card">
+  <form method="post" class="glow-form">
+    <label for="understanding">Your current understanding (topics, keywords, thoughts):</label>
+    <textarea id="understanding" name="understanding" rows="5" class="input-area" placeholder="e.g., anaconda, python history, data types, type casting, lists, functions, indexing, slicing"></textarea>
+
+    <div class="row">
+      <div class="col">
+        <label for="num_mcq">Number of MCQs</label>
+        <input type="number" id="num_mcq" name="num_mcq" min="10" max="100" value="20" class="input-text">
+      </div>
+      <div class="col">
+        <label for="num_fib">Fill-in-the-blanks</label>
+        <input type="number" id="num_fib" name="num_fib" min="5" max="50" value="10" class="input-text">
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary pulse">Generate questions</button>
+  </form>
+</section>
+
+<section class="tips card">
+  <h3>Quick tips</h3>
+  <ul class="list">
+    <li><strong>Be specific:</strong> Mention topics like “type casting”, “indexing”, “Anaconda”.</li>
+    <li><strong>Mix basics and challenges:</strong> Ask for both MCQs and mini‑projects for balance.</li>
+    <li><strong>Use the docs search:</strong> The Docs button in the header jumps to official Python docs with your keywords.</li>
+  </ul>
+</section>
+{% endblock %}

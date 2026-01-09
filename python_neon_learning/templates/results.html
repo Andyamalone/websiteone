@@ -1,0 +1,81 @@
+<!-- templates/results.html -->
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Generated study pack</h2>
+  <p><strong>Your input:</strong> {{ understanding }}</p>
+  <p><strong>Detected topics:</strong> {{ topics | join(', ') }}</p>
+</section>
+
+<section class="card">
+  <h3>MCQs</h3>
+  <ol class="mcq-list">
+    {% for q in mcqs %}
+    <li class="mcq-item">
+      <div class="question">{{ q.question }} <span class="tag">{{ q.topic }}</span></div>
+      <ul class="options">
+        {% for opt in q.options %}
+          <li class="option">{{ opt }}</li>
+        {% endfor %}
+      </ul>
+      <details class="answer">
+        <summary>Show answer</summary>
+        <div>Correct option: {{ q.options[q.answer_index] }}</div>
+      </details>
+    </li>
+    {% endfor %}
+  </ol>
+  <button class="btn btn-secondary" onclick="copySection('.mcq-list')">Copy MCQs</button>
+</section>
+
+<section class="card">
+  <h3>Fill‑in‑the‑blanks</h3>
+  <ol class="fib-list">
+    {% for t, q, a in fibs %}
+    <li>
+      <span class="question">{{ q }}</span>
+      <details class="answer"><summary>Show answer</summary><div>{{ a }}</div></details>
+      <span class="tag">{{ t }}</span>
+    </li>
+    {% endfor %}
+  </ol>
+  <button class="btn btn-secondary" onclick="copySection('.fib-list')">Copy Fill‑ins</button>
+</section>
+
+<section class="card">
+  <h3>Mini projects</h3>
+  <div class="projects">
+    {% for p in projects %}
+    <div class="project-card">
+      <h4>{{ p.title }}</h4>
+      <p>{{ p.desc }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="card">
+  <h3>Python history questions</h3>
+  <ul class="history-list">
+    {% for h in history %}
+      <li>{{ h }}</li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="card">
+  <h3>Syntax snippets</h3>
+  <div class="snippets">
+    {% for s in syntax %}
+    <div class="snippet">
+      <h4>{{ s.title }}</h4>
+      <pre><code>{{ s.code }}</code></pre>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<div class="actions">
+  <a href="{{ url_for('index') }}" class="btn btn-primary">Generate again</a>
+</div>
+{% endblock %}

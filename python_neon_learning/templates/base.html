@@ -1,0 +1,40 @@
+<!-- templates/base.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{% if custom_title %}{{ custom_title }} | {% endif %}Python Neon Learning</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet">
+  <script defer src="{{ url_for('static', filename='script.js') }}"></script>
+</head>
+<body class="neon-body">
+  <header class="neon-header">
+    <div class="brand">
+      <span class="logo-glow">🐍</span>
+      <h1>Python Neon Learning</h1>
+    </div>
+    <nav class="nav">
+      <a href="{{ url_for('index') }}" class="nav-link">Home</a>
+      <a href="{{ url_for('about') }}" class="nav-link">About</a>
+      <form action="{{ url_for('search') }}" method="get" class="search-form">
+        <input type="text" name="q" placeholder="Search Python docs..." class="search-input">
+        <button class="btn btn-primary" type="submit">Docs</button>
+      </form>
+    </nav>
+    <div class="credit">Made by <span class="anand">Anand</span></div>
+  </header>
+
+  <main class="container">
+    {% if custom_content %}
+      <div class="card">{{ custom_content }}</div>
+    {% else %}
+      {% block content %}{% endblock %}
+    {% endif %}
+  </main>
+
+  <footer class="footer">
+    <p class="soft">Crafted with 💡 neon glow — Made by Anand</p>
+  </footer>
+</body>
+</html>
